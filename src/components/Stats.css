@@ -1,0 +1,37 @@
+/* src/components/Stats.css */
+.stats {
+  background: #000000; /* Fondo negro total para contraste */
+  padding: 5rem 5%;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.stats h2 {
+  color: var(--text-main);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.stats p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.stat-number {
+  font-size: 6rem; /* Número GIGANTE */
+  font-weight: 900;
+  color: var(--primary);
+  margin: 1rem 0;
+  font-variant-numeric: tabular-nums; /* Evita que los números "bailen" */
+  text-shadow: 0 0 40px rgba(34, 211, 238, 0.25); /* Resplandor */
+  line-height: 1;
+}
+
+.stats small {
+  display: block;
+  margin-top: 1rem;
+  color: #475569;
+  font-family: monospace; /* Fuente tipo código */
+}
