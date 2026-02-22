@@ -1,4 +1,3 @@
-// src/components/Features.jsx
 import React from 'react';
 import { MapPin, Zap, ShieldCheck } from 'lucide-react'; 
 import './Features.css';
@@ -10,10 +9,9 @@ const Features = () => {
         <div className="icon-box">
           <MapPin size={32} />
         </div>
-        <h3>Georreferenciado</h3>
+        <h3>Privacidad Inteligente</h3>
         <p>
-          Bloqueo automático de datos sensibles si estás en la calle. 
-          Solo libera el historial completo dentro de un hospital.
+          Georreferenciación activa: Si te escanean en la calle, solo mostramos tu tipo de sangre y contactos. El historial clínico completo solo se libera dentro de un hospital.
         </p>
       </div>
 
@@ -21,10 +19,9 @@ const Features = () => {
         <div className="icon-box">
           <Zap size={32} />
         </div>
-        <h3>Acceso Inmediato</h3>
+        <h3>Acceso Universal</h3>
         <p>
-          Sin instalar Apps. Los paramédicos solo necesitan su cámara 
-          para salvarte la vida en segundos.
+          Cualquier persona puede escanear tu MediQR en una emergencia para saber cómo ayudarte. Los paramédicos no necesitan instalar apps adicionales.
         </p>
       </div>
 
@@ -32,10 +29,9 @@ const Features = () => {
         <div className="icon-box">
           <ShieldCheck size={32} />
         </div>
-        <h3>100% Seguro</h3>
+        <h3>Control Total</h3>
         <p>
-          Notificaciones en tiempo real. Sabrás exactamente quién escaneó 
-          tu código, dónde y a qué hora.
+          Recibe alertas en tiempo real en tu teléfono. Sabrás exactamente qué terminal médica escaneó tu código, dónde y a qué hora.
         </p>
       </div>
     </section>

@@ -1,12 +1,11 @@
-// src/components/Footer.jsx
 import React from 'react';
 import './Footer.css'; 
 
 const Footer = () => {
   return (
     <footer>
-      <p>© 2026 <span className="footer-highlight">VitalTag</span> - Proyecto de Sistemas Distribuidos</p>
-      <p>Diseñado para salvar vidas en Cochabamba y el mundo.</p>
+      <p>© 2026 <span className="footer-highlight">MediQR</span> - Proyecto de Sistemas Distribuidos</p>
+      <p>Diseñado para salvar vidas integrando tecnología y privacidad.</p>
     </footer>
   );
 };

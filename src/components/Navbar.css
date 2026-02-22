@@ -4,39 +4,89 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 5%;
-  /* Fondo semi-transparente oscuro */
-  background: rgba(2, 6, 23, 0.85);
-  backdrop-filter: blur(12px); /* Efecto borroso pro */
-  border-bottom: 1px solid rgba(34, 211, 238, 0.1); /* Línea sutil turquesa */
-  position: sticky; /* Se queda pegado arriba */
+  /* Fondo más oscuro y con mayor blur para un look premium */
+  background: rgba(2, 6, 23, 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: sticky;
   top: 0;
   z-index: 1000;
-  transition: 0.3s;
+  transition: all 0.3s ease;
 }
 
-.logo {
-  font-weight: 900;
-  font-size: 1.6rem;
-  color: var(--primary);
-  letter-spacing: -1px;
+/* Contenedor del Logo para alinear icono y texto */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   cursor: pointer;
-  text-shadow: 0 0 15px rgba(34, 211, 238, 0.4); /* Resplandor neón */
 }
 
-.nav-btn {
-  background: transparent;
+/* Animación sutil del icono al pasar el mouse */
+.logo-svg {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo-container:hover .logo-svg {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.4));
+}
+
+/* Tipografía del Logo */
+.logo-text {
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.logo-highlight {
   color: var(--primary);
-  padding: 0.6rem 1.5rem;
-  border: 1px solid var(--primary);
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 0.9rem;
-  transition: 0.3s;
+  /* Un pequeño toque de estilo en el "QR" */
 }
 
-.nav-btn:hover {
+/* Enlaces de navegación */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+/* Botón de Acceso MIS - Estilo Sólido y Limpio */
+.nav-btn-mis {
   background: var(--primary);
-  color: #020617; /* Texto oscuro al pasar el mouse */
-  box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+  color: var(--bg-main); /* Texto oscuro sobre fondo cyan */
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(34, 211, 238, 0.2);
+}
+
+.nav-btn-mis:hover {
+  background: #67e8f9; /* Un tono más claro al hover */
+  box-shadow: 0 6px 20px rgba(34, 211, 238, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+  .nav-link {
+    display: none; /* Ocultamos el enlace de texto en móviles pequeños */
+  }
 }

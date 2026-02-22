@@ -10,10 +10,10 @@
   min-height: 90vh;
   position: relative;
   overflow: hidden;
-  background-color: #020617; 
+  background-color: var(--bg-main); /* Usa la variable global */
 }
 
-/* --- MONITOR REALISTA (SIN GRID) --- */
+/* --- MONITOR REALISTA DE FONDO --- */
 .realistic-monitor-container {
   position: absolute;
   top: 50%;
@@ -24,47 +24,45 @@
   height: 400px;
   z-index: 0;
   pointer-events: none;
-  /* Solo mantenemos la viñeta oscura para enfocar el centro */
   background: radial-gradient(circle, rgba(2,6,23,0) 40%, rgba(2,6,23,1) 90%);
+  opacity: 0.6; /* Un poco más sutil para que no compita con el logo principal */
 }
 
 .monitor-svg {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0 10px var(--primary)) 
-          drop-shadow(0 0 30px var(--primary)); 
+  /* Filtros sutiles para el fondo */
+  filter: drop-shadow(0 0 5px var(--primary)); 
 }
 
 /* El trazo del latido aleatorio */
 .ekg-path-random {
   fill: none;
-  stroke: url(#pulse-gradient);
-  stroke-width: 6; 
+  /* stroke: url(#pulse-gradient) se define en el JSX */
+  stroke-width: 3; 
   stroke-linecap: round;
   stroke-linejoin: round;
-  
   stroke-dasharray: 1200; 
   stroke-dashoffset: 1200; 
-  /* La animación dura 3s (2.5s dibujo + 0.5s pausa) */
   animation: drawRandomPulse 3s linear forwards;
 }
 
-/* El punto brillante */
+/* El punto brillante guía */
 .leading-dot-random {
   fill: #fff;
-  filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 20px #fff);
+  filter: drop-shadow(0 0 10px #fff);
   opacity: 0;
   animation: moveRandomDot 3s linear forwards;
   /* offset-path se define en linea en el JSX */
 }
 
-/* ANIMACIONES SINCRONIZADAS */
+/* ANIMACIONES DEL MONITOR SVG */
 @keyframes drawRandomPulse {
   0% { stroke-dashoffset: 1200; opacity: 0; }
-  10% { opacity: 1; }
-  80% { stroke-dashoffset: 0; opacity: 1; }
-  90% { stroke-dashoffset: 0; opacity: 0; } /* Se desvanece antes de cambiar */
+  10% { opacity: 0.8; }
+  80% { stroke-dashoffset: 0; opacity: 0.8; }
+  90% { stroke-dashoffset: 0; opacity: 0; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
@@ -76,133 +74,162 @@
   100% { offset-distance: 100%; opacity: 0; }
 }
 
-/* --- EL RESTO DEL CSS (Estilos de texto e imagen) --- */
+/* --- CONTENIDO DEL HERO (Texto y Botones) --- */
 .hero-content {
   flex: 1;
   z-index: 2;
   position: relative;
+  max-width: 600px; /* Asegura que el texto no se estire demasiado */
 }
 
-.medical-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: rgba(34, 211, 238, 0.05);
-  color: var(--primary);
-  border: 1px solid rgba(34, 211, 238, 0.2);
-  padding: 0.5rem 1.2rem;
-  border-radius: 50px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 1.8rem;
-  backdrop-filter: blur(5px);
+/* Estilos para el pequeño logo pulsante en el badge */
+.hero-logo-pulse {
+  animation: subtlePulse 3s infinite ease-in-out;
 }
 
-.pulse-icon { animation: subtlePulse 2s infinite ease-in-out; }
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(0.92); }
+}
 
+/* Estilos de texto base (los específicos están en línea en el JSX) */
 .hero h1 {
-  font-size: 4rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.15;
   font-weight: 800;
-  color: white;
-  letter-spacing: -1px;
+  letter-spacing: -1.5px;
 }
 
 .vital-text {
   color: var(--primary);
-  text-shadow: 0 0 35px rgba(34, 211, 238, 0.5);
+  /* El text-shadow principal está en el JSX para más control */
 }
 
 .hero p {
-  font-size: 1.3rem;
-  margin-bottom: 3rem;
   color: var(--text-muted);
-  max-width: 600px;
   line-height: 1.7;
 }
 
-.hero-buttons { display: flex; gap: 1.5rem; }
-
-.cta-button {
-  background: var(--primary);
-  color: #020617;
-  padding: 1.2rem 2.8rem;
-  border: none;
-  border-radius: 50px;
-  font-size: 1.1rem;
-  font-weight: 800;
-  cursor: pointer;
+/* --- BOTONES --- */
+.hero-buttons {
   display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  transition: 0.3s;
-  box-shadow: 0 0 30px rgba(34, 211, 238, 0.3);
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
-.pulse-button { animation: strongPulse 3s infinite; }
+.cta-button {
+  /* Estilos base en JSX, aquí los interactivos */
+  transition: all 0.3s ease;
+}
+
+.pulse-button {
+  animation: strongPulse 3s infinite;
+}
 
 .cta-button:hover {
-  background: #67e8f9;
-  box-shadow: 0 0 50px rgba(34, 211, 238, 0.6);
+  background: #67e8f9 !important; /* Forzamos el color hover */
+  box-shadow: 0 0 50px rgba(34, 211, 238, 0.6) !important;
   transform: translateY(-3px);
 }
 
 .secondary-button {
-  background: rgba(2, 6, 23, 0.6);
-  border: 2px solid rgba(34, 211, 238, 0.4);
-  color: var(--text-main);
-  padding: 1.2rem 2.8rem;
-  border-radius: 50px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
+  /* Estilos base en JSX, aquí los interactivos */
+  transition: all 0.3s ease;
 }
 
 .secondary-button:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  background: rgba(34, 211, 238, 0.05);
-}
-
-.hero-image-wrapper {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  z-index: 2;
-}
-
-.main-img {
-  width: 100%;
-  max-width: 580px;
-  display: block;
-  border-radius: 24px;
-  box-shadow: 0 25px 50px -12px rgba(34, 211, 238, 0.25);
-  transition: transform 0.3s ease;
-  z-index: 10;
-}
-
-.main-img:hover { transform: translateY(-5px); }
-
-@keyframes subtlePulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.7; transform: scale(0.9); }
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+  background: rgba(34, 211, 238, 0.1) !important;
+  transform: translateY(-3px);
 }
 
 @keyframes strongPulse {
   0% { box-shadow: 0 0 30px rgba(34, 211, 238, 0.3); }
-  50% { box-shadow: 0 0 50px rgba(34, 211, 238, 0.7), 0 0 0 15px rgba(34, 211, 238, 0.05); }
+  50% { box-shadow: 0 0 60px rgba(34, 211, 238, 0.6), 0 0 0 15px rgba(34, 211, 238, 0.05); }
   100% { box-shadow: 0 0 30px rgba(34, 211, 238, 0.3); }
 }
 
+/* --- LOGO GIGANTE PRINCIPAL (Reemplazo de imagen) --- */
+.hero-image-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  /* Asegura que el logo tenga espacio para brillar */
+  padding: 2rem;
+}
+
+.hero-main-logo {
+  width: 100%;
+  max-width: 500px; /* Un poco más grande para imponer */
+  height: auto;
+  /* Resplandor base fuerte */
+  filter: drop-shadow(0 0 30px rgba(34, 211, 238, 0.4));
+  /* Animación de respiración */
+  animation: logoBreathe 5s ease-in-out infinite;
+}
+
+@keyframes logoBreathe {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 30px rgba(34, 211, 238, 0.4));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 60px rgba(34, 211, 238, 0.7));
+  }
+}
+
+/* --- RESPONSIVE --- */
 @media (max-width: 968px) {
   .hero {
     flex-direction: column;
     text-align: center;
-    padding-top: 4rem;
-    gap: 4rem;
+    padding-top: 8rem; /* Más espacio arriba por el navbar fijo */
+    gap: 3rem;
+    justify-content: center;
   }
-  .hero h1 { font-size: 3rem; }
-  .hero-buttons { justify-content: center; }
-  .main-img { max-width: 100%; }
+
+  .hero-content {
+    max-width: 100%;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 3rem !important; /* Ajuste para móviles */
+  }
+
+  .hero p {
+    font-size: 1rem !important;
+    max-width: 100% !important;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap; /* Botones se apilan si es muy estrecho */
+  }
+  
+  .cta-button, .secondary-button {
+      width: auto;
+      min-width: 200px;
+      justify-content: center;
+  }
+
+  .hero-image-wrapper {
+    padding: 0;
+    margin-top: 2rem;
+  }
+
+  .hero-main-logo {
+    max-width: 280px; /* Logo más pequeño en celulares */
+  }
+  
+  /* Ajustamos el monitor de fondo en móviles */
+  .realistic-monitor-container {
+      height: 300px;
+      opacity: 0.4;
+  }
 }
